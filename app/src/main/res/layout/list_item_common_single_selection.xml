@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.dating.utils.AppConstants" />
+
+        <variable
+            name="data"
+            type="com.dating.data.model.lookup.CommonKeyValue" />
+
+    </data>
+
+
+    <LinearLayout
+        android:id="@+id/llMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivIcon"
+                loadImage="@{data.icon}"
+                android:layout_width="28dp"
+                android:layout_height="0dp"
+                android:adjustViewBounds="true"
+                android:paddingStart="0dp"
+                android:paddingEnd="12dp"
+                android:src="@drawable/ic_down_arrow"
+                android:tint="@color/dark_green"
+                android:visibility="@{data.icon == null?View.GONE:View.VISIBLE}"
+                app:layout_constraintBottom_toBottomOf="@+id/tvTitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvTitle" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTitle"
+                style="@style/TextViewStyleSemiBold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="start|center_vertical"
+                android:paddingVertical="16dp"
+                android:text="@{data.text}"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_size_regular"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/ivCheckmark"
+                app:layout_constraintStart_toEndOf="@+id/ivIcon"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Walk and hiking activities" />
+
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivCheckmark"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@{data.selected?@drawable/ic_check:null}"
+                app:layout_constraintBottom_toBottomOf="@+id/tvTitle"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/tvTitle"
+                tools:src="@drawable/ic_radio_uncheck" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:background="@color/dividerNew"
+            app:layout_constraintTop_toBottomOf="@id/llMenu" />
+    </LinearLayout>
+
+
+</layout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Bottom layer (background gradient) -->
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Define a gradient for the background -->
+            <gradient
+                android:angle="30"
+            android:startColor="@color/light_themeColor"
+            android:endColor="@color/themeColor"
+            android:type="linear" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- Top layer (border) -->
+    <item
+        android:bottom="2dp"
+        android:left="2dp"
+        android:right="2dp"
+        android:top="2dp">
+        <shape android:shape="rectangle">
+            <!-- You can define a solid color for the border or use another gradient -->
+<!--            <solid android:color="@color/light_themeColor" />-->
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+</layer-list>

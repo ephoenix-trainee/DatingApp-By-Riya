@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">@color/themeColor</color>
+    <color name="colorPrimaryDark">@color/themeColor</color>
+    <color name="colorAccent">@color/themeColor</color>
+    <color name="themeColor">#E91BDD</color>
+    <color name="light_themeColor">#FF82F7</color>
+    <color name="light_themeColorPink">#EC3BE1</color>
+    <color name="pink">#FF68F6</color>
+    <color name="inactiveTab">#C0C0C0</color>
+    <color name="lightThemeColor">#BAE0D5</color>
+    <color name="dividerNew">#B1DCCF</color>
+    <color name="light_orange">#FFF4BD</color>
+    <color name="orange">#FF6B00</color>
+    <color name="grey_black">#80090A0D</color>
+    <color name="light_yellow_1">#FFF3BA</color>
+    <color name="yellow_dark">#DBAC05</color>
+    <color name="yellow_dark_for_text">#BB9613</color>
+
+
+    <!--    <color name="inactiveColor">#D9E8E7</color>-->
+    <color name="inactiveThemeColor">#E68B8F</color>
+    <color name="activeIndicatorColor">#9DD3C3</color>
+    <color name="inactiveIndicatorColor">@color/light_green_inactive</color>
+    <color name="black">#121212</color>
+    <color name="grey">#0F090A0D</color>
+    <color name="grey_25">#0F090A0D</color>
+    <color name="grey_c0">#C0C0C0</color>;
+
+    <color name="grey_vip_button">#8B8B8B</color>
+    <color name="yellow_vip_button">#DBAC05</color>
+    <color name="blue_vip_button">#182388</color>
+    <color name="grey_vip_text">#6C6C6C</color>
+    <color name="off_white">#EEEEEE</color>
+    <color name="light_white_1">#F8F8F8</color>
+    <color name="minor_off_white">#99FFFFFF</color>
+    <color name="hint">#4D4D4D</color>
+    <color name="white">#FFFFFF</color>
+    <color name="light_white">#26FFFFFF</color>
+    <color name="light_green">#52CEB8</color>
+    <color name="dark_yellow">#FFBB57</color>
+    <color name="dark_yellow_orange_shape">#A5670C</color>
+    <color name="green">#6FD25F</color>
+    <color name="blue_verified">#4DC4FF</color>
+    <color name="slate_blue">#6877FF</color>
+    <color name="dark_blue">#182388</color>
+    <color name="blue">#7C8AFF</color>
+    <color name="screen_bg">#f5fbf9</color>
+    <color name="transparent">#00000000</color>
+    <color name="ripple">#D9E8E7</color>
+    <color name="light_yellow">#26E4C31E</color>
+    <color name="yellow">#E4C31E</color>
+    <color name="light_grey">#F0F0F0</color>
+    <color name="light_pink">#1AFF68F6</color>
+    <color name="grey_dark">#576265</color>
+
+    <color name="colorHeaderText">#090A0D</color>
+    <color name="colorSubHeaderText">#848486</color>
+    <color name="dividerF4">#F4F4F4</color>
+    <color name="lightGrey33C4">#33C4C4C4</color>
+    <color name="lightBg">#ffffff</color>
+    <!--    <color name="lightBg">#F7FBFA</color>-->
+    <color name="dark_green">#DC454C</color>
+    <color name="light_green_inactive">#D8686D</color>
+    <color name="gray_d9">#D9D9D9</color>
+    <color name="dark_green1">#006CC1</color>
+
+    <color name="lightPink">#FF6666</color>
+    <color name="lightWhite">#F6F6F6</color>
+
+    <color name="red">#D32F2F</color>
+
+    <!-- Pastel Auth Colors -->
+    <color name="pastel_bg">#FFF7FB</color>
+    <color name="pastel_primary">#C7B9FF</color>      <!-- lavender -->
+    <color name="pastel_secondary">#FFB6D5</color>    <!-- baby pink -->
+    <color name="pastel_border">#E6DFFF</color>
+    <color name="pastel_text">#4A4A4A</color>
+    <color name="pastel_hint">#9E9E9E</color>
+    <color name="pastel_white">#FFFFFF</color>
+    <color name="pastel_mint">#BEEFE3</color>
+
+</resources>
+
+    <!--Transparency-->
+    <!--    100% — FF-->
+    <!--    95% — F2-->
+    <!--    90% — E6-->
+    <!--    85% — D9-->
+    <!--    80% — CC-->
+    <!--    75% — BF-->
+    <!--    70% — B3-->
+    <!--    65% — A6-->
+    <!--    60% — 99-->
+    <!--    55% — 8C-->
+    <!--    50% — 80-->
+    <!--    45% — 73-->
+    <!--    40% — 66-->
+    <!--    35% — 59-->
+    <!--    30% — 4D-->
+    <!--    25% — 40-->
+    <!--    20% — 33-->
+    <!--    15% — 26-->
+    <!--    10% — 1A-->
+    <!--    5% — 0D-->
+    <!--    0% — 00-->

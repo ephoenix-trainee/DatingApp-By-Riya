@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.ksia.app.debug",
+  "variantName": "devDebug",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 1,
+      "versionName": "v_0_0_1_08Mar24-debug",
+      "outputFile": "KSIA_v_0_0_1_08Mar24-debug.apk"
+    }
+  ],
+  "elementType": "File"
+}

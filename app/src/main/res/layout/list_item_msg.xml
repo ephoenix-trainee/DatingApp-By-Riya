@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.message.fragment.adapter.MessageListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <import type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="msgInfo"
+            type="com.dating.data.model.chat.response.ChatListItem" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivProfile"
+            loadCircleImage="@{msgInfo.messageUser().profilePicUrl}"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:adjustViewBounds="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_profile" />
+        <!--        android:src="@{msgInfo.profile}"-->
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivActivityStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:adjustViewBounds="true"
+            android:src="@{msgInfo.messageUser().isOnline ? @drawable/ic_online : @drawable/ic_offline}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/ivProfile"
+            app:layout_constraintLeft_toRightOf="@id/ivProfile"
+            tools:src="@drawable/ic_online" />
+        <!--        android:src="@{msgInfo.activitystatus}"-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivProfile"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvName"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:gravity="start|center_vertical"
+                android:text="@{msgInfo.messageUser().name+``}"
+                android:textSize="@dimen/text_size_regular"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvMessage"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="4dp"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:gravity="start|center_vertical"
+                android:text="@{msgInfo.message+``}"
+                android:textColor="@color/grey_c0"
+                android:textSize="@dimen/text_size_small"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvName"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvLastSeen"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="5dp"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:gravity="start|center_vertical"
+                android:text="@{msgInfo.getDate()+``}"
+                android:textColor="@color/grey_c0"
+                android:textSize="@dimen/text_size_small"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintLeft_toRightOf="@id/tvName"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/ivMessageIndicator"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pink_circle"
+                android:gravity="center"
+                android:text="@{msgInfo.totalUnreadMessages+``}"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_xsmall"
+                android:visibility="@{msgInfo.totalUnreadMessages > 0 ? View.VISIBLE : View.GONE, default=gone}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="@string/na"
+                tools:visibility="visible" />
+            <!--        android:src="@{msgInfo.msgindicator}"-->
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,23 @@
+{
+  "schoolID": 6,
+  "udiseCode": 24070602401,
+  "districtID": 1,
+  "blockID": 240706,
+  "clusterID": 2407060024,
+  "schoolCategoryID": 1,
+  "villageWard": "DAMATAVAN",
+  "schoolMgmtType": "Local Body",
+  "complex": "Test",
+  "schoolName": "DHAMATVAN PRI.SCHOOL",
+  "pinCode": 380452,
+  "schoolInfo": "",
+  "schoolYear": 2010,
+  "principalName": "Test",
+  "principalMobileNumber": "9879879876",
+  "principalEmail": "test@gmail.com",
+  "remark": "Test",
+  "updatedBy": 1,
+  "updatedDate": "2024-07-16T00:00:00+0530",
+  "surveyDate": "2024-07-16T00:00:00+0530",
+  "surveyBy": "Hardy"
+}

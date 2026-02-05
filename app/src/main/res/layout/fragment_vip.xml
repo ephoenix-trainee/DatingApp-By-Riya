@@ -1,0 +1,391 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.vip.fragment.VipFragment">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.dating.utils.AppConstants" />
+
+        <import type="com.dating.BuildConfig" />
+
+        <variable
+            name="viewModel"
+            type="com.dating.ui.vip.fragment.VipFragmentViewModel" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.03" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.95" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineStart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.05" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guidelineEnd"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.95" />
+
+        <include
+            android:id="@+id/toolBarLayout"
+            layout="@layout/toolbar"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivEllipse"
+            android:layout_width="816dp"
+            android:layout_height="663dp"
+            android:src="@drawable/ic_ellipse_14"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLeftArrow"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_arrow_back"
+            android:layout_marginTop="10dp"
+            android:tint="@color/white"
+            app:layout_constraintStart_toStartOf="@id/guidelineStart"
+            app:layout_constraintTop_toTopOf="@id/guidelineTop" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivGirlImages"
+            android:layout_width="120dp"
+            android:layout_height="150dp"
+            android:src="@drawable/profile_image"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/toolBarLayout" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivStar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="5dp"
+            android:src="@drawable/ic_star_white"
+            app:layout_constraintEnd_toEndOf="@+id/ivGirlImages"
+            app:layout_constraintTop_toBottomOf="@id/toolBarLayout" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvFreshGirlText"
+            style="@style/TextViewStyleOutfitSemiBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="@string/fresh_girl"
+            android:textColor="@color/dark_yellow"
+            android:textSize="@dimen/text_size_regular"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivGirlImages" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvRecommendedNewGirl"
+            style="@style/TextViewStyleOutfitRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Becoming a VIP will give you\n priority to recommand new girl"
+            android:textColor="@color/grey_c0"
+            android:textSize="@dimen/text_size_small"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvFreshGirlText" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clMiddleBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            app:layout_constraintEnd_toEndOf="@id/guidelineEnd"
+            app:layout_constraintStart_toStartOf="@id/guidelineStart"
+            app:layout_constraintTop_toBottomOf="@+id/tvRecommendedNewGirl">
+            <HorizontalScrollView
+                android:id="@+id/hsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:fillViewport="true"
+                android:measureAllChildren="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:scrollbars="none" >
+            <LinearLayout
+                android:id="@+id/llMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal"
+                >
+
+                <LinearLayout
+                    android:id="@+id/llUnlimitedMsg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivUnlimitedMsg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="10dp"
+                        android:padding="6dp"
+                        app:srcCompat="@drawable/ic_unlimited_msg" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvUnlimitedMsg"
+                        style="@style/TextViewStyleOutfitRegular"
+                        android:layout_width="55dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/unlimited_messages"
+                        android:textColor="@color/grey_c0"
+                        android:textSize="@dimen/text_size_xsmall" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llVipGreeting"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivVipGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="10dp"
+                        android:padding="6dp"
+                        app:srcCompat="@drawable/ic_hii_vip" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvVipGreeting"
+                        style="@style/TextViewStyleOutfitRegular"
+                        android:layout_width="55dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/vip_greeting"
+                        android:textColor="@color/grey_c0"
+                        android:textSize="@dimen/text_size_xsmall" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llVipGadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivVipGadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="10dp"
+                        android:padding="6dp"
+                        app:srcCompat="@drawable/ic_crown_vip" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvVipGadge"
+                        style="@style/TextViewStyleOutfitRegular"
+                        android:layout_width="55dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="VIP  Gadge"
+                        android:textColor="@color/grey_c0"
+                        android:textSize="@dimen/text_size_xsmall" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llFreshGirl"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivFreshGirl"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="10dp"
+                        android:padding="6dp"
+                        app:srcCompat="@drawable/ic_fresh_girl" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvFreshGirl"
+                        style="@style/TextViewStyleOutfitRegular"
+                        android:layout_width="55dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="Fresh\nGirl"
+                        android:textColor="@color/grey_c0"
+                        android:textSize="@dimen/text_size_xsmall" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llMonthlyCoin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivMonthlyCoin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="10dp"
+                        android:padding="6dp"
+                        app:srcCompat="@drawable/ic_diamond_vip" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvMonthlyCoin"
+                        style="@style/TextViewStyleOutfitRegular"
+                        android:layout_width="55dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/monthly_coin"
+                        android:textColor="@color/grey_c0"
+                        android:textSize="@dimen/text_size_xsmall" />
+                </LinearLayout>
+
+            </LinearLayout>
+            </HorizontalScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivEllipse13"
+            android:layout_width="700dp"
+            android:layout_height="450dp"
+            android:layout_marginTop="26dp"
+            android:src="@drawable/ic_ellipse_13"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clMiddleBar" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivEllipse12"
+            android:layout_width="700dp"
+            android:layout_height="450dp"
+            android:layout_marginTop="30dp"
+            android:src="@drawable/ic_ellipse_12"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/clMiddleBar" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMakeGems"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="5dp"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="@id/guidelineEnd"
+            app:layout_constraintStart_toStartOf="@id/guidelineStart"
+            app:layout_constraintTop_toTopOf="@id/ivEllipse12"
+            app:spanCount="3"
+            app:layout_constraintBottom_toTopOf="@id/clContactUs"
+            tools:itemCount="3"
+            tools:listitem="@layout/list_item_subscription_plan" />
+
+<!--        <TextView-->
+<!--            android:id="@+id/purchaseDetailsTextView"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Purchase details will appear here"-->
+<!--            android:textSize="12sp"-->
+<!--            android:textColor="@color/white"-->
+<!--            app:layout_constraintTop_toTopOf="@id/guidelineTop"-->
+<!--            app:layout_constraintStart_toStartOf="@id/guidelineStart"-->
+<!--            android:textIsSelectable="true"-->
+<!--            tools:ignore="MissingConstraints" />-->
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clContactUs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:paddingVertical="8dp"
+            app:layout_constraintBottom_toBottomOf="@id/guidelineBottom"
+            app:layout_constraintEnd_toEndOf="@id/guidelineEnd"
+            app:layout_constraintStart_toStartOf="@id/guidelineStart">
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvProblem"
+                style="@style/TextViewStyleOutfitSemiBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/any_problem"
+                android:textColor="@color/grey_c0"
+                android:textSize="@dimen/text_size_small"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvContactUs"
+                style="@style/TextViewStyleOutfitSemiBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:text="@string/contact_us"
+                android:drawableEnd="@drawable/ic_right_arrow_with_grey_circle"
+                android:drawablePadding="5dp"
+                android:textColor="@color/dark_yellow_orange_shape"
+                android:textSize="@dimen/text_size_small"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintLeft_toRightOf="@+id/tvProblem"
+                app:layout_constraintTop_toTopOf="parent" />
+
+<!--            <androidx.appcompat.widget.AppCompatImageView-->
+<!--                android:id="@+id/ivRightArrow"-->
+<!--                android:layout_width="16dp"-->
+<!--                android:layout_height="16dp"-->
+<!--                android:layout_marginStart="4dp"-->
+<!--                android:src="@drawable/ic_right_arrow_with_grey_circle"-->
+<!--                app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                app:layout_constraintLeft_toRightOf="@+id/tvContactUs"-->
+<!--                app:layout_constraintTop_toTopOf="parent" />-->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</layout>

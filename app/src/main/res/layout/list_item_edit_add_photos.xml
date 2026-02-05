@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.profile.fragment.adapter.EditAddPhotoAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="activityPhotos"
+            type="com.dating.data.model.intro.ActivityPhotos" />
+
+        <variable
+            name="size"
+            type="Integer" />
+
+        <variable
+            name="position"
+            type="Integer" />
+
+        <variable
+            name="isSelected"
+            type="Boolean" />
+    </data>
+
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="8dp">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cvPhotoContainer"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginVertical="10dp"
+                android:layout_marginEnd="5dp"
+                app:cardBackgroundColor="@color/dividerF4"
+                app:cardCornerRadius="13dp"
+                app:cardElevation="0dp"
+                app:cardMaxElevation="0dp">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    loadImage="@{activityPhotos.url.empty ? null : activityPhotos.url}"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="centerCrop"
+                    android:visibility="@{activityPhotos.url.empty ? View.GONE : View.VISIBLE, default=gone}"
+                    tools:src="@drawable/ic_add_profile_photo"
+                    tools:visibility="visible" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    loadImageUri="@{activityPhotos.uri != null ? activityPhotos.uri : null}"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="center"
+                    android:visibility="@{activityPhotos.uri == null  ? View.GONE : View.VISIBLE, default=gone}"
+                    tools:src="@drawable/ic_profile_ashley" />
+
+                <!-- Tick mark for selected photos -->
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/cbCheckman"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="end|top"
+                    android:button="@drawable/custom_checkbox"
+                    android:scaleX="0.8"
+                    android:scaleY="0.8" />
+
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </FrameLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+</layout>

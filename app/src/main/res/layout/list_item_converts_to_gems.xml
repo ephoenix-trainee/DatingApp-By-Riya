@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.beamcenter.fragment.adapter.ConvertsToGemsListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="gems"
+            type="com.dating.data.model.product.Products" />
+
+    </data>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clGem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                loadImage="@{gems.imageUrl}"
+                android:id="@+id/ivGemsIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:src="@drawable/ic_diamond"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGems"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@{gems.gems}"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_size_regular"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/ivGemsIcon"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="7560"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPrice"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/themeColor"
+                android:drawableLeft="@drawable/ic_currency_rupee"
+                android:text="@{gems.price}"
+                android:textSize="@dimen/text_size_xsmall"
+                app:cornerRadius="30dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0"
+                tools:text="100"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+    </layout>

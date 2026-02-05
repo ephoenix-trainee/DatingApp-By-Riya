@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.surveydata.fragment.adapter.ClassEditAttributeAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="classAttribute"
+            type="com.dating.data.model.user.ClassAttributeData" />
+
+        <variable
+            name="isLastPosition"
+            type="Boolean" />
+        <variable
+            name="isSecondLastPosition"
+            type="Boolean" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clMain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:paddingVertical="4dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clNotes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:layout_marginVertical="6dp"
+            android:background="@drawable/edittext_border_light_grey"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etValue"
+                style="@style/EditTextStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="0"
+                android:imeOptions="actionNext"
+                android:inputType="number"
+                android:maxLength="3"
+                android:minHeight="48dp"
+                android:paddingHorizontal="16dp"
+                android:textSize="@dimen/text_size_small"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!--        <androidx.constraintlayout.widget.ConstraintLayout-->
+        <!--            android:id="@+id/clAttendance"-->
+        <!--            android:layout_width="0dp"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_marginHorizontal="3dp"-->
+        <!--            android:layout_marginVertical="6dp"-->
+        <!--            android:background="@drawable/edittext_border_light_grey"-->
+        <!--            app:layout_constraintEnd_toEndOf="parent"-->
+        <!--            app:layout_constraintStart_toEndOf="@id/clNotes"-->
+        <!--            app:layout_constraintTop_toTopOf="parent">-->
+
+        <!--            <com.google.android.material.textfield.TextInputEditText-->
+        <!--                android:id="@+id/etAttendance"-->
+        <!--                style="@style/EditTextStyle"-->
+        <!--                android:layout_width="0dp"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:hint="0"-->
+        <!--                android:imeOptions="actionNext"-->
+        <!--                android:inputType="number"-->
+        <!--                android:maxLength="3"-->
+        <!--                android:minHeight="48dp"-->
+        <!--                android:paddingHorizontal="16dp"-->
+        <!--                android:textSize="@dimen/text_size_small"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintTop_toTopOf="parent" />-->
+        <!--        </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTotalRegistration"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:gravity="start|center_vertical"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_medium"
+            android:visibility="@{isSecondLastPosition ? View.VISIBLE:View.GONE, default=gone}"
+            app:layout_constraintEnd_toEndOf="@id/clNotes"
+            app:layout_constraintStart_toStartOf="@id/clNotes"
+            app:layout_constraintTop_toBottomOf="@id/clNotes"
+            tools:text="@string/na"
+            tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTotalAttendance"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="4dp"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:gravity="start|center_vertical"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_medium"
+            android:visibility="@{isLastPosition ? View.VISIBLE:View.GONE, default=gone}"
+            app:layout_constraintEnd_toEndOf="@id/clNotes"
+            app:layout_constraintStart_toStartOf="@id/clNotes"
+            app:layout_constraintTop_toBottomOf="@id/clNotes"
+            tools:text="@string/na"
+            tools:visibility="visible" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

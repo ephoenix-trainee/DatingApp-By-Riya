@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.dashboard.explore.adapter.ChallengesAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="user"
+            type="com.dating.data.model.intro.response.UserData" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="30dp">
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTitle"
+            style="@style/TextViewStyleBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_20"
+            android:layout_marginTop="@dimen/activity_margin_20"
+            android:gravity="center_vertical"
+            android:text="Filter"
+            android:textColor="@color/pink"
+            android:textSize="@dimen/text_size_regular"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvAgeTitle"
+            style="@style/TextViewStyleOutfitSemiBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:text="Age"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_small"
+            app:layout_constraintStart_toStartOf="@+id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"
+            tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/imgClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_20"
+            android:src="@drawable/ic_cancel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvTitle"
+            app:tint="@color/black" />
+
+        <com.mohammedalaa.seekbar.DoubleValueSeekBarView
+            android:id="@+id/sbAge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:layout_constraintEnd_toEndOf="@id/imgClose"
+            app:layout_constraintStart_toStartOf="@id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvAgeTitle"
+            app:r2CurrentMaxValue="60"
+            app:r2CurrentMinValue="18"
+            app:r2barHeight="10dp"
+            app:r2baseColor="@color/grey_c0"
+            app:r2circleFillColor="@color/pink"
+            app:r2circleRadius="15dp"
+            app:r2circleTextColor="@color/white"
+            app:r2circleTextSize="@dimen/value_bar_circleTextSize"
+            app:r2fillColor="@color/pink"
+            app:r2maxValue="60"
+            app:r2maxValueStep="10"
+            app:r2minValue="18"
+            app:r2minValueStep="1" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCountryTitle"
+            style="@style/TextViewStyleOutfitSemiBold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:includeFontPadding="false"
+            android:text="@string/country"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_small"
+            app:layout_constraintStart_toStartOf="@+id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/sbAge"
+            tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCountry"
+            style="@style/TextViewStyleOutfitRegular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/transparent"
+            android:drawableEnd="@drawable/ic_down_arrow"
+            android:drawablePadding="4dp"
+            android:gravity="start|center_vertical"
+            android:hint="@string/country"
+            android:paddingVertical="6dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/grey_c0"
+            android:textSize="@dimen/text_size_regular"
+            app:layout_constraintEnd_toEndOf="@id/imgClose"
+            app:layout_constraintStart_toStartOf="@id/tvTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvCountryTitle" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnApply"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_20"
+            android:layout_marginTop="@dimen/margin_20"
+            android:background="@drawable/btn_linear_gradient_rounded_theme"
+            android:backgroundTint="@null"
+            android:fontFamily="@font/outfit_regular"
+            android:text="@string/apply"
+            android:textSize="@dimen/text_size_regular"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvCountry" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.graphics.Color" />
+
+        <import type="android.text.TextUtils" />
+
+        <variable
+            name="isShowCountryCode"
+            type="Boolean" />
+
+        <variable
+            name="countryData"
+            type="com.dating.data.model.lookup.DistrictData" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <!--roundedRadius="@{@dimen/radius25}"-->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCountryCode"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1.8"
+            android:background="?attr/selectableItemBackground"
+            android:padding="10dp"
+            android:text="@{countryData.districtName}"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_xsmall"
+            android:visibility="@{isShowCountryCode?View.VISIBLE:View.GONE}"
+            app:layout_constraintEnd_toStartOf="@+id/tvCountryName"
+            app:layout_constraintStart_toEndOf="@+id/ivCountryFlag"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/na" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCountryName"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="start|center_vertical"
+            android:padding="10dp"
+            android:text="@{countryData.districtName}"
+            android:textColor="@color/colorHeaderText"
+            android:textSize="@dimen/text_size_xsmall"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/tvCountryCode"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/na" />
+
+    </LinearLayout>
+</layout>

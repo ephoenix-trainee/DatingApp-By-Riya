@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+
+    <!-- Background rounded square -->
+    <path
+        android:fillColor="#E0E0E0"
+        android:pathData="M15,0h30c8.28,0 15,6.72 15,15v30c0,8.28 -6.72,15 -15,15H15c-8.28,0 -15,-6.72 -15,-15V15c0,-8.28 6.72,-15 15,-15z"
+        android:fillType="evenOdd" />
+
+    <!-- Plus icon in the center -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,18v24M18,30h24"
+        android:strokeWidth="3"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

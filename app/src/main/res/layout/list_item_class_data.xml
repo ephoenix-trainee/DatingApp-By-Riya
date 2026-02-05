@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.surveydata.fragment.adapter.ClassDataListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="classData"
+            type="com.dating.data.model.user.ClassData" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:paddingHorizontal="10dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvClassName"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:gravity="center"
+            android:text="@{classData.className}"
+            android:textColor="@color/red"
+            android:textSize="@dimen/text_size_xlarge"
+            app:drawableTint="@color/red"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/na" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvNote"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:gravity="start|center_vertical"
+            android:text="@{classData.registration}"
+            android:textColor="@color/red"
+            android:textSize="@dimen/text_size_xlarge"
+            app:drawableTint="@color/red"
+            app:layout_constraintEnd_toStartOf="@id/tvAttendance"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvClassName"
+
+            tools:text="@string/na" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvAttendance"
+            style="@style/TextViewStyleRegular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:gravity="start|center_vertical"
+            android:text="@{classData.attendance}"
+            android:textColor="@color/red"
+            android:textSize="@dimen/text_size_xlarge"
+            app:drawableTint="@color/red"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvNote"
+            app:layout_constraintTop_toBottomOf="@+id/tvClassName"
+            tools:text="@string/na" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvClassAttribute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            app:spanCount="2"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:listitem="@layout/list_item_class_edit_attribute"
+            app:layout_constraintTop_toBottomOf="@id/tvNote"
+            tools:itemCount="5" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddData"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:backgroundTint="@color/red"
+            android:visibility="gone"
+            android:text="@string/add_data"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/rvClassAttribute" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

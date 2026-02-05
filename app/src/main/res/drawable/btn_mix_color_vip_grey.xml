@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <!-- Base grey gradient background -->
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" /> <!-- Rounded corners -->
+            <gradient
+                android:angle="45"
+                android:startColor="#576265"
+                android:centerColor="@color/light_grey"
+                android:centerY="0.2531"
+                android:endColor="#757A7B"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <!-- Overlay gradient -->
+        <shape android:shape="rectangle">
+            <corners android:radius="10dp" /> <!-- Ensure rounded corners on the overlay too -->
+            <gradient
+                android:angle="180"
+                android:startColor="#576265"
+                android:endColor="@color/grey"
+                android:centerX="0.5279"
+                android:centerY="0.9595"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

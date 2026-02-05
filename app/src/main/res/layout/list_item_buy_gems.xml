@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.profile.fragment.adapter.BuyGemsListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <variable
+            name="gems"
+            type="com.dating.data.model.product.Products" />
+
+    </data>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="5dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clMain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@{gems.isOnce() == 1 ? @drawable/bg_linear_orange_color : @drawable/bg_simple_white_color}">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnDiscount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/btn_bg_orange"
+                android:backgroundTint="@color/orange"
+                android:text="@{gems.offerText}"
+                android:textColor="@android:color/white"
+                android:textSize="10sp"
+                app:layout_constraintEnd_toStartOf="@id/clEllipse"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/na" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clEllipse"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="@{gems.isOnce == 1 ? View.VISIBLE : View.INVISIBLE, default=invisible}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivEllipse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_star"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivFire"
+                    android:layout_width="8dp"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="5dp"
+                    android:src="@drawable/ic_fire"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvMyBag"
+                    style="@style/TextViewStyleOutfitSemiBold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="18dp"
+                    android:rotation="45"
+                    android:text="@string/once"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_size_xxxsmall"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ivFire"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivGemIcon"
+                loadImage="@{gems.imageUrl}"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnDiscount"
+                tools:src="@drawable/ic_diamond" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvTotalNumberOfDiamond"
+                style="@style/TextViewStyleOutfitBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="@{gems.gems+``}"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/text_size_xlarge"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivGemIcon"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPriceSpecial"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_mixed_color_rounded"
+                android:backgroundTint="@color/white"
+                android:text="@{gems.price}"
+                android:textColor="@color/orange"
+                android:textSize="@dimen/text_size_xsmall"
+                android:visibility="@{gems.isOnce == 1 ? View.VISIBLE : View.GONE, default=gone}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTotalNumberOfDiamond"
+                tools:text="@string/na"
+                tools:visibility="visible" />
+<!--            gems.currency+``+-->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPrice"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@color/light_yellow_1"
+                android:backgroundTint="@color/light_yellow_1"
+                android:text="@{gems.price}"
+                android:textColor="@color/orange"
+                android:textSize="@dimen/text_size_xsmall"
+                android:visibility="@{gems.isOnce == 0 ? View.VISIBLE : View.GONE, default=gone}"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTotalNumberOfDiamond"
+                tools:text="@string/na"
+                tools:visibility="visible" />
+            <!--            gems.currency+``+-->
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</layout>

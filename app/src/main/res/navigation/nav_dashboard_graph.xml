@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/loginNewFragment">
+    <!--    @id/dashboardFragment-->
+    <fragment
+        android:id="@+id/loginNewFragment"
+        android:name="com.dating.ui.loginnew.fragment.LoginNewFragment"
+        tools:layout="@layout/fragment_login_new">
+
+        <action
+            android:id="@+id/toDashboardFromLoginNew"
+            app:destination="@id/dashboardFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/loginNewFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.dating.ui.login.fragment.LoginFragment"
+        android:label=""
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/toOtpFragment"
+            app:destination="@id/otpFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+        <!--        <action-->
+        <!--            android:id="@+id/toDashboardFragment"-->
+        <!--            app:destination="@id/dashboardFragment"-->
+        <!--            app:enterAnim="@anim/b_nav_default_enter_anim"-->
+        <!--            app:exitAnim="@anim/b_nav_default_exit_anim"-->
+        <!--            app:launchSingleTop="true"-->
+        <!--            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"-->
+        <!--            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"-->
+        <!--            app:popUpTo="@+id/introFragment"-->
+        <!--            app:popUpToInclusive="true" />-->
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.dating.ui.dashboard.fragment.DashboardFragment"
+        android:label=""
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/toChatFragment"
+            app:destination="@id/chatFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/dashboardFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toExploreFragment"
+            app:destination="@id/exploreFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/toProfileFragment"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            android:background="?attr/selectableItemBackground"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/toProfileDetailsFragment"
+            app:destination="@id/profileDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toVideoCallChatScreenFragment"
+            app:destination="@id/videoCallChatScreenFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/voiceCallingScreenFragment"
+            app:destination="@id/voiceCallingScreenFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/dashboardFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.dating.ui.profile.fragment.ProfileFragment"
+        android:label=""
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/toSettingFragment"
+            app:destination="@id/settingFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toEditFragment"
+            app:destination="@id/editProfileFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toFeedBack"
+            app:destination="@id/feedBackFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/toVipFragment"
+            app:destination="@id/vipFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toLikeFragment"
+            app:destination="@id/likeFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.dating.ui.message.fragment.MessageFragment"
+        android:label=""
+        tools:layout="@layout/fragment_message">
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/chatDetailsFragment"
+        android:name="com.dating.ui.message.chatdetails.fragment.ChatDetailsFragment"
+        android:label=""
+        tools:layout="@layout/fragment_chat_details">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/exploreFragment"
+        android:name="com.dating.ui.explore.fragment.ExploreFragment"
+        android:label=""
+        tools:layout="@layout/fragment_explore">
+        <action
+            android:id="@+id/toProfileFragment"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/toProfileDetailsFragment"
+            app:destination="@id/profileDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileDetailsFragment"
+        android:name="com.dating.ui.profile.fragment.ProfileDetailsFragment"
+        android:label=""
+        android:background = "?selectableItemBackgroundBorderless"
+        tools:layout="@layout/fragment_profile_details">
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toVideoCallChatScreenFragment"
+            app:destination="@id/videoCallChatScreenFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+
+        <action
+            android:id="@+id/toVideoPlayerScreenFragment"
+            app:destination="@id/videoPlayerFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingFragment"
+        android:name="com.dating.ui.setting.fragment.SettingFragment"
+        android:label=""
+        tools:layout="@layout/fragment_setting">
+
+        <action
+            android:id="@+id/toBlockListFragment"
+            app:destination="@id/blockListFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/likeFragment"
+        android:name="com.dating.ui.like.fragment.LikeFragment"
+        android:label=""
+        tools:layout="@layout/fragment_like">
+
+        <action
+            android:id="@+id/toChatDetailsFragment"
+            app:destination="@id/chatDetailsFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.dating.ui.profile.fragment.EditProfileFragment"
+        android:label=""
+        tools:layout="@layout/fragment_edit_profile">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/videoCallChatScreenFragment"
+        android:name="com.dating.ui.videocallchatscreen.fragment.VideoCallChatScreenFragment"
+        android:label=""
+        tools:layout="@layout/fragment_video_call_chat_screen">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/callingScreenFragment"
+        android:name="com.dating.ui.videocallchatscreen.fragment.CallingScreenFragment"
+        android:label=""
+        tools:layout="@layout/fragment_calling_screen">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/voiceCallingScreenFragment"
+        android:name="com.dating.ui.videocallchatscreen.fragment.VoiceCallScreenFragment"
+        android:label=""
+        tools:layout="@layout/fragment_voice_call_screen">
+
+    </fragment>
+
+     <fragment
+        android:id="@+id/blockListFragment"
+        android:name="com.dating.ui.setting.blocklist.fragment.BlockListFragment"
+        android:label=""
+        tools:layout="@layout/fragment_blocklist">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/otpFragment"
+        android:name="com.dating.ui.login.otp.fragment.OTPFragment"
+        android:label=""
+        tools:layout="@layout/fragment_otp">
+
+        <action
+            android:id="@+id/toSetPasswordFragment"
+            app:destination="@id/setPasswordFragment"
+            app:enterAnim="@anim/b_nav_default_enter_anim"
+            app:exitAnim="@anim/b_nav_default_exit_anim"
+            app:launchSingleTop="true"
+            app:popEnterAnim="@anim/b_nav_default_pop_enter_anim"
+            app:popExitAnim="@anim/b_nav_default_pop_exit_anim"
+            app:popUpTo="@+id/introFragment"
+            app:popUpToInclusive="true" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/setPasswordFragment"
+        android:name="com.dating.ui.login.setpassword.fragment.SetNewPasswordFragment"
+        android:label=""
+        tools:layout="@layout/fragment_set_new_password">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/feedBackFragment"
+        android:name="com.dating.ui.feedback.fragment.FeedbackFragment"
+        android:label=""
+        tools:layout="@layout/fragment_feedback">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/beamCenterFragment"
+        android:name="com.dating.ui.beamcenter.fragment.BeamCenterFragment"
+        android:label=""
+        tools:layout="@layout/fragment_beam_center">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/vipFragment"
+        android:name="com.dating.ui.vip.fragment.VipFragment"
+        android:label=""
+        tools:layout="@layout/fragment_vip">
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/videoPlayerFragment"
+        android:name="com.dating.ui.video.VideoPlayerScreenFragment"
+        android:label=""
+        tools:layout="@layout/fragment_video_player_screen">
+
+    </fragment>
+
+    <activity
+        android:id="@+id/imageUploadActivity"
+        android:name="com.dating.ui.imageupload.ImageUploadActivity"
+        android:label=""
+        tools:layout="@layout/fragment_image_upload" />
+
+</navigation>

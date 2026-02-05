@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.like.fragment.adapter.LikeMeListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <import type="android.graphics.drawable.Drawable" />
+
+        <variable
+            name="likeMeInfo"
+            type="com.dating.data.model.intro.LikeInfo" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivProfile"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_profile"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_profile" />
+        <!--        android:src="@{msgInfo.profile}"-->
+
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvName"
+            style="@style/TextViewStyleOutfitMedium"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/drawable_padding_4"
+            android:layout_marginStart="8dp"
+            android:gravity="start|center_vertical"
+            android:text="@{likeMeInfo.name}"
+            android:textSize="@dimen/text_size_regular"
+            app:layout_constraintStart_toEndOf="@+id/ivProfile"
+            app:layout_constraintEnd_toStartOf="@+id/ivMsgIcon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/na" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivMsgIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_msg_icon"
+            app:layout_constraintEnd_toStartOf="@+id/ivVideoCallIcon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:src="@drawable/ic_msg_icon" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivVideoCallIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_video_call_with_white_heart"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:src="@drawable/ic_video_call_with_white_heart" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

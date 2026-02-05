@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "1047685677720",
+    "project_id": "ilu-chat-edfd9",
+    "storage_bucket": "ilu-chat-edfd9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1047685677720:android:f870f512bfcaf878e306ed",
+        "android_client_info": {
+          "package_name": "livevideocall.girlvideochat.singlevideocallapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1047685677720-5cfac6f8kg0ce6eqgui6mtjvc37ur8g1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "livevideocall.girlvideochat.singlevideocallapp",
+            "certificate_hash": "22b81e8eee74e376a840153f3a1cee90b092b532"
+          }
+        },
+        {
+          "client_id": "1047685677720-akqsdu9gi7s3ts6j5uf5bdtlo9acg3p8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "livevideocall.girlvideochat.singlevideocallapp",
+            "certificate_hash": "0176fbee0148f68d1b799ad02ac1a9957ad43255"
+          }
+        },
+        {
+          "client_id": "1047685677720-ngetn0asvkg2celar6bajhoohv5gd93b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "livevideocall.girlvideochat.singlevideocallapp",
+            "certificate_hash": "1dca6c2d68ed953f5f80ef8291013fd2562d7021"
+          }
+        },
+        {
+          "client_id": "1047685677720-v04d6u1d3d3563165v55cl02ido880gp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "livevideocall.girlvideochat.singlevideocallapp",
+            "certificate_hash": "33d9649c889afbf2ca19c22af34758700532827e"
+          }
+        },
+        {
+          "client_id": "1047685677720-nddogai85oa7rb6itgb788vsl2qiamgg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCp1pM3aGg9B0fkHgzCCArAUlc9ALTeukU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1047685677720-csigk9v0kfc5jkcc6bfs3kedabniirfd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

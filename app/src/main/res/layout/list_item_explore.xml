@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context="com.dating.ui.explore.fragment.adapter.ExploreListAdapter">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="android.text.TextUtils" />
+
+        <import type="android.graphics.Color" />
+
+        <import type="android.graphics.drawable.Drawable" />
+
+        <import type="com.dating.utils.AppConstants" />
+
+        <variable
+            name="expInfo"
+            type="com.dating.data.model.intro.response.UserData" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="0dp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivProfile"
+            loadCircleImage="@{expInfo.profilePicUrl}"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="10dp"
+            android:adjustViewBounds="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_profile" />
+        <!--        android:src="@{msgInfo.profile}"-->
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivActivityStatus"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_online"
+            app:layout_constraintBottom_toBottomOf="@id/ivProfile"
+            app:layout_constraintEnd_toEndOf="@id/ivProfile"
+            tools:src="@drawable/ic_online" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="5dp"
+            app:layout_constraintEnd_toStartOf="@id/ivSendHiMessage"
+            app:layout_constraintStart_toEndOf="@id/ivProfile"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvName"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:gravity="start|center_vertical"
+                android:text="@{expInfo.name}"
+                android:textSize="@dimen/text_size_regular"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvCountryandLanguage"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@drawable/ic_location"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:drawableTint="@color/green"
+                android:gravity="start|center_vertical"
+                android:text="@{expInfo.country+` `+ expInfo.language}"
+                android:textColor="@color/grey_c0"
+                android:textSize="@dimen/text_size_xsmall"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvName"
+                tools:text="@string/na" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGender"
+                style="@style/TextViewStyleOutfitMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="8dp"
+                android:drawableStart="@{expInfo.gender == AppConstants.GENDER.MALE.name() ? @drawable/ic_male_small : @drawable/ic_female_small}"
+                android:drawablePadding="@dimen/drawable_padding_4"
+                android:drawableTint="@color/pink"
+                android:gravity="start|center_vertical"
+                android:text="@{expInfo.gender}"
+                android:textColor="@color/grey_c0"
+                android:textSize="@dimen/text_size_xsmall"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tvCountryandLanguage"
+                app:layout_constraintTop_toBottomOf="@id/tvName"
+                tools:drawableStart="@drawable/ic_female_small"
+                tools:text="@string/na" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivSendHiMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_hii_chat_icon"
+            app:layout_constraintBottom_toTopOf="@id/rvPhotos"
+            app:layout_constraintEnd_toStartOf="@+id/ivDotIcon"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_hii_chat_icon" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivDotIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="25dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/icon_3_dot"
+            android:tint="@color/grey_c0"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/rvPhotos"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/icon_3_dot" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPhotos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal"
+            android:visibility="visible"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="@+id/clName"
+            app:layout_constraintTop_toBottomOf="@+id/clName"
+            tools:itemCount="3"
+            tools:listitem="@layout/list_item_profile_images" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

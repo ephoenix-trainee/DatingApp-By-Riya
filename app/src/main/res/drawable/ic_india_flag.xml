@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="18"
+    android:viewportHeight="18">
+  <group>
+    <clip-path
+        android:pathData="M6,0L12,0A6,6 0,0 1,18 6L18,12A6,6 0,0 1,12 18L6,18A6,6 0,0 1,0 12L0,6A6,6 0,0 1,6 0z"/>
+    <path
+        android:pathData="M6,0L12,0A6,6 0,0 1,18 6L18,12A6,6 0,0 1,12 18L6,18A6,6 0,0 1,0 12L0,6A6,6 0,0 1,6 0z">
+      <aapt:attr name="android:fillColor">
+        <gradient 
+            android:startX="18"
+            android:startY="0"
+            android:endX="0"
+            android:endY="18"
+            android:type="linear">
+          <item android:offset="0" android:color="#FFE91BDD"/>
+          <item android:offset="1" android:color="#FFFF82F7"/>
+        </gradient>
+      </aapt:attr>
+    </path>
+    <group>
+      <clip-path
+          android:pathData="M-4.5,0h27v18h-27z"/>
+      <path
+          android:pathData="M-3.589,0H21.59V18H-3.589V0Z"
+          android:fillColor="#181A93"/>
+      <path
+          android:pathData="M-4.5,0H22.5V6H-4.5V0Z"
+          android:fillColor="#FFA44A"/>
+      <path
+          android:pathData="M-4.5,12H22.5V18H-4.5V12Z"
+          android:fillColor="#1A9F0B"/>
+      <path
+          android:pathData="M-4.5,6H22.5V12H-4.5V6Z"
+          android:fillColor="#ffffff"/>
+      <path
+          android:pathData="M9,10.8C9.994,10.8 10.8,9.994 10.8,9C10.8,8.006 9.994,7.2 9,7.2C8.006,7.2 7.2,8.006 7.2,9C7.2,9.994 8.006,10.8 9,10.8Z"
+          android:fillColor="#ffffff"/>
+      <path
+          android:pathData="M9,11.4C7.679,11.4 6.6,10.321 6.6,9C6.6,7.679 7.679,6.6 9,6.6C10.321,6.6 11.4,7.679 11.4,9C11.4,10.321 10.321,11.4 9,11.4ZM9,10.8C9.958,10.8 10.8,9.958 10.8,9C10.8,8.042 9.963,7.2 9,7.2C8.037,7.2 7.2,8.042 7.2,9C7.2,9.958 8.042,10.8 9,10.8Z"
+          android:fillColor="#181A93"/>
+      <path
+          android:pathData="M9,10.2C9.663,10.2 10.2,9.663 10.2,9C10.2,8.337 9.663,7.8 9,7.8C8.337,7.8 7.8,8.337 7.8,9C7.8,9.663 8.337,10.2 9,10.2Z"
+          android:fillColor="#181A93"/>
+    </group>
+  </group>
+</vector>
